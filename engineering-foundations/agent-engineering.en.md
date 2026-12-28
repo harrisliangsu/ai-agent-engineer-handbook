@@ -1959,15 +1959,16 @@ docker run \
 
 #### 10.4.6 Mainstream commercial and open-source choices
 
-| Service | Underneath | How you attach | Price |
+| Service | Isolation | Integration | Billing |
 |---|---|---|---|
-| **E2B** | Firecracker | Python/TS SDK, the easiest to attach | Free, plus per vCPU-minute |
-| **Modal** | [gVisor or microVM](https://modal.com/docs/guide/sandbox-security-and-isolation) [S49] | A Python decorator | Billed per GPU-second |
-| **Daytona** | Containers or VMs by class in v0, hardware-isolated VMs in v2 | Dev-container style | Open source + cloud |
-| **Vercel Sandbox** | Firecracker | Native to the Next.js ecosystem | Monthly |
-| **AWS Fargate / Lambda** | Firecracker | AWS-native | Usage-based |
-| **Together Code Sandbox** | gVisor | API | Per call |
-| **CodeSandbox** | Firecracker | A dev IDE | Free + a subscription |
+| **E2B** | Firecracker microVM [[S51]](https://e2b.dev/enterprise) | Python and JS/TS SDKs [[S52]](https://docs.e2b.dev/) | Hobby includes a one-time credit. vCPU and memory are billed per second while running [[S53]](https://e2b.dev/pricing) |
+| **Modal** | [gVisor or microVM](https://modal.com/docs/guide/sandbox-security-and-isolation) [S49] | Python, JS, and Go SDKs. Python uses `Sandbox.create` [[S54]](https://modal.com/docs/guide/sandboxes) | Per second for CPU and memory, each at the higher of requested and actual usage. GPUs cost extra [[S55]](https://modal.com/docs/guide/sandbox-resources) |
+| **Daytona** | Containers or VMs by class in v0, hardware-isolated VMs in v2 | v2 offers Python, TS, and Go SDKs, an API, and a CLI [[S56]](https://www.daytona.com/docs) | Hosted v2 bills CPU and memory per second. Persistent disks cost extra, even while paused [[S57]](https://www.daytona.com/pricing) |
+| **Vercel Sandbox** | Firecracker microVM | JS/TS and Python SDKs or CLI [[S58]](https://vercel.com/docs/sandbox) | Hobby includes free usage. Paid plans meter active CPU time, provisioned memory, sandbox creations, storage, and more [[S59]](https://vercel.com/docs/sandbox/pricing) |
+| **AWS Fargate** | A separate virtualized instance per task or pod [[S60]](https://aws.amazon.com/fargate/faqs/) | ECS task or EKS pod | Per second for requested vCPU, memory, and extra ephemeral storage. Minimum of 1 minute on Linux and 5 minutes on Windows [[S61]](https://aws.amazon.com/fargate/pricing/) |
+| **AWS Lambda MicroVMs** | Firecracker microVM [[S62]](https://aws.amazon.com/lambda/lambda-microvms/) | AWS SDK or CLI (`run-microvm`) [[S63]](https://docs.aws.amazon.com/lambda/latest/dg/microvms-getting-started.html) | Per second for baseline resources while running, plus actual usage above baseline. Snapshots and data transfer cost extra [[S64]](https://aws.amazon.com/lambda/pricing/) |
+| **Together Code Sandbox** | Isolated VM | Python and TS SDKs or CLI via `together-sandbox`. Your organization must enable access [[S65]](https://docs.together.ai/docs/together-code-sandbox) | Published rates per vCPU-hour and GiB-hour of memory [[S66]](https://www.together.ai/pricing) |
+| **CodeSandbox SDK** (legacy Together offering) | Firecracker microVM | The TypeScript package `@codesandbox/sdk` is deprecated. Use `together-sandbox` for new projects [[S68]](https://github.com/togethercomputer/together-sandbox/blob/main/docs/migrating-from-codesandbox.md) | VM size and runtime determine credit usage. Runtime rounds up to whole minutes. Overages cost extra [[S67]](https://docs.together.ai/docs/together-code-sandbox-legacy) |
 | [**Depot Sandboxes**](https://depot.dev/docs/sandboxes/overview) | Linux microVM, x86-64 or ARM64 [S46] | TypeScript SDK (beta) | [Monthly plan](https://depot.dev/pricing) with shared minutes, overages billed per vCPU-second [S50] |
 
 Practical experience: **start a new project on E2B or Modal**, and skip the 4–6 weeks of operating your own Firecracker cluster. Revisit self-hosting once you are at scale.

@@ -2629,55 +2629,61 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb48-1"><a href=
 <thead>
 <tr class="header">
 <th>服务</th>
-<th>底层</th>
+<th>隔离方式</th>
 <th>接入方式</th>
-<th>价格</th>
+<th>计费方式</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>E2B</strong></td>
-<td>Firecracker</td>
-<td>Python/TS SDK，最易接入</td>
-<td>免费 + 按 vCPU·分钟</td>
+<td>Firecracker microVM <a href="https://e2b.dev/enterprise">[S51]</a></td>
+<td>Python、JS/TS SDK <a href="https://docs.e2b.dev/">[S52]</a></td>
+<td>Hobby 含一次性额度。运行时按 vCPU 和内存逐秒计费 <a href="https://e2b.dev/pricing">[S53]</a></td>
 </tr>
 <tr class="even">
 <td><strong>Modal</strong></td>
 <td><a href="https://modal.com/docs/guide/sandbox-security-and-isolation">gVisor 或 microVM</a> [S49]</td>
-<td>Python decorator</td>
-<td>按 GPU 秒计费</td>
+<td>Python、JS、Go SDK。Python 调用 <code>Sandbox.create</code> <a href="https://modal.com/docs/guide/sandboxes">[S54]</a></td>
+<td>CPU 和内存分别取申请量与实际用量中的较大值，按秒计费。GPU 另计 <a href="https://modal.com/docs/guide/sandbox-resources">[S55]</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Daytona</strong></td>
 <td>v0 按类型使用容器或虚拟机，v2 统一使用硬件隔离的虚拟机</td>
-<td>dev container 模式</td>
-<td>开源 + 云</td>
+<td>v2 支持 Python、TS、Go SDK、API 和 CLI <a href="https://www.daytona.com/docs">[S56]</a></td>
+<td>v2 云端 CPU 和内存按秒计费。持久磁盘另计，暂停后仍收费 <a href="https://www.daytona.com/pricing">[S57]</a></td>
 </tr>
 <tr class="even">
 <td><strong>Vercel Sandbox</strong></td>
-<td>Firecracker</td>
-<td>Next.js 生态原生</td>
-<td>包月</td>
+<td>Firecracker microVM</td>
+<td>JS/TS、Python SDK 或 CLI <a href="https://vercel.com/docs/sandbox">[S58]</a></td>
+<td>Hobby 含免费额度。付费计划按活跃 CPU 时间、预配内存、创建次数和存储等计费 <a href="https://vercel.com/docs/sandbox/pricing">[S59]</a></td>
 </tr>
 <tr class="odd">
-<td><strong>AWS Fargate / Lambda</strong></td>
-<td>Firecracker</td>
-<td>AWS-native</td>
-<td>按用量</td>
+<td><strong>AWS Fargate</strong></td>
+<td>每个任务或 Pod 独享一个虚拟化实例 <a href="https://aws.amazon.com/fargate/faqs/">[S60]</a></td>
+<td>ECS 任务或 EKS Pod</td>
+<td>按申请的 vCPU、内存和额外临时存储逐秒计费。Linux 至少收 1 分钟，Windows 至少收 5 分钟 <a href="https://aws.amazon.com/fargate/pricing/">[S61]</a></td>
 </tr>
 <tr class="even">
+<td><strong>AWS Lambda MicroVMs</strong></td>
+<td>Firecracker microVM <a href="https://aws.amazon.com/lambda/lambda-microvms/">[S62]</a></td>
+<td>AWS SDK 或 CLI（<code>run-microvm</code>） <a href="https://docs.aws.amazon.com/lambda/latest/dg/microvms-getting-started.html">[S63]</a></td>
+<td>运行时按秒收取基线资源费，超出部分按实际用量计费。快照和数据传输另计 <a href="https://aws.amazon.com/lambda/pricing/">[S64]</a></td>
+</tr>
+<tr class="odd">
 <td><strong>Together Code Sandbox</strong></td>
-<td>gVisor</td>
-<td>API</td>
-<td>按调用</td>
-</tr>
-<tr class="odd">
-<td><strong>CodeSandbox</strong></td>
-<td>Firecracker</td>
-<td>dev IDE</td>
-<td>免费 + 订阅</td>
+<td>隔离虚拟机</td>
+<td>组织开通后，使用 <code>together-sandbox</code> 的 Python、TS SDK 或 CLI <a href="https://docs.together.ai/docs/together-code-sandbox">[S65]</a></td>
+<td>官网按 vCPU·小时和内存 GiB·小时标价 <a href="https://www.together.ai/pricing">[S66]</a></td>
 </tr>
 <tr class="even">
+<td><strong>CodeSandbox SDK</strong>（Together 旧版）</td>
+<td>Firecracker microVM</td>
+<td>TypeScript 包 <code>@codesandbox/sdk</code> 已弃用。新项目用 <code>together-sandbox</code> <a href="https://github.com/togethercomputer/together-sandbox/blob/main/docs/migrating-from-codesandbox.md">[S68]</a></td>
+<td>按虚拟机规格和运行时长消耗套餐积分，时长向上取整到分钟，超额另计 <a href="https://docs.together.ai/docs/together-code-sandbox-legacy">[S67]</a></td>
+</tr>
+<tr class="odd">
 <td><a href="https://depot.dev/docs/sandboxes/overview"><strong>Depot Sandboxes</strong></a></td>
 <td>Linux microVM，x86-64 或 ARM64 [S46]</td>
 <td>TypeScript SDK（beta）</td>

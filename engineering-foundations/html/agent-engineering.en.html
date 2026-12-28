@@ -2322,55 +2322,61 @@ spec:
 <thead>
 <tr class="header">
 <th>Service</th>
-<th>Underneath</th>
-<th>How you attach</th>
-<th>Price</th>
+<th>Isolation</th>
+<th>Integration</th>
+<th>Billing</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>E2B</strong></td>
-<td>Firecracker</td>
-<td>Python/TS SDK, the easiest to attach</td>
-<td>Free, plus per vCPU-minute</td>
+<td>Firecracker microVM <a href="https://e2b.dev/enterprise">[S51]</a></td>
+<td>Python and JS/TS SDKs <a href="https://docs.e2b.dev/">[S52]</a></td>
+<td>Hobby includes a one-time credit. vCPU and memory are billed per second while running <a href="https://e2b.dev/pricing">[S53]</a></td>
 </tr>
 <tr class="even">
 <td><strong>Modal</strong></td>
 <td><a href="https://modal.com/docs/guide/sandbox-security-and-isolation">gVisor or microVM</a> [S49]</td>
-<td>A Python decorator</td>
-<td>Billed per GPU-second</td>
+<td>Python, JS, and Go SDKs. Python uses <code>Sandbox.create</code> <a href="https://modal.com/docs/guide/sandboxes">[S54]</a></td>
+<td>Per second for CPU and memory, each at the higher of requested and actual usage. GPUs cost extra <a href="https://modal.com/docs/guide/sandbox-resources">[S55]</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Daytona</strong></td>
 <td>Containers or VMs by class in v0, hardware-isolated VMs in v2</td>
-<td>Dev-container style</td>
-<td>Open source + cloud</td>
+<td>v2 offers Python, TS, and Go SDKs, an API, and a CLI <a href="https://www.daytona.com/docs">[S56]</a></td>
+<td>Hosted v2 bills CPU and memory per second. Persistent disks cost extra, even while paused <a href="https://www.daytona.com/pricing">[S57]</a></td>
 </tr>
 <tr class="even">
 <td><strong>Vercel Sandbox</strong></td>
-<td>Firecracker</td>
-<td>Native to the Next.js ecosystem</td>
-<td>Monthly</td>
+<td>Firecracker microVM</td>
+<td>JS/TS and Python SDKs or CLI <a href="https://vercel.com/docs/sandbox">[S58]</a></td>
+<td>Hobby includes free usage. Paid plans meter active CPU time, provisioned memory, sandbox creations, storage, and more <a href="https://vercel.com/docs/sandbox/pricing">[S59]</a></td>
 </tr>
 <tr class="odd">
-<td><strong>AWS Fargate / Lambda</strong></td>
-<td>Firecracker</td>
-<td>AWS-native</td>
-<td>Usage-based</td>
+<td><strong>AWS Fargate</strong></td>
+<td>A separate virtualized instance per task or pod <a href="https://aws.amazon.com/fargate/faqs/">[S60]</a></td>
+<td>ECS task or EKS pod</td>
+<td>Per second for requested vCPU, memory, and extra ephemeral storage. Minimum of 1 minute on Linux and 5 minutes on Windows <a href="https://aws.amazon.com/fargate/pricing/">[S61]</a></td>
 </tr>
 <tr class="even">
+<td><strong>AWS Lambda MicroVMs</strong></td>
+<td>Firecracker microVM <a href="https://aws.amazon.com/lambda/lambda-microvms/">[S62]</a></td>
+<td>AWS SDK or CLI (<code>run-microvm</code>) <a href="https://docs.aws.amazon.com/lambda/latest/dg/microvms-getting-started.html">[S63]</a></td>
+<td>Per second for baseline resources while running, plus actual usage above baseline. Snapshots and data transfer cost extra <a href="https://aws.amazon.com/lambda/pricing/">[S64]</a></td>
+</tr>
+<tr class="odd">
 <td><strong>Together Code Sandbox</strong></td>
-<td>gVisor</td>
-<td>API</td>
-<td>Per call</td>
-</tr>
-<tr class="odd">
-<td><strong>CodeSandbox</strong></td>
-<td>Firecracker</td>
-<td>A dev IDE</td>
-<td>Free + a subscription</td>
+<td>Isolated VM</td>
+<td>Python and TS SDKs or CLI via <code>together-sandbox</code>. Your organization must enable access <a href="https://docs.together.ai/docs/together-code-sandbox">[S65]</a></td>
+<td>Published rates per vCPU-hour and GiB-hour of memory <a href="https://www.together.ai/pricing">[S66]</a></td>
 </tr>
 <tr class="even">
+<td><strong>CodeSandbox SDK</strong> (legacy Together offering)</td>
+<td>Firecracker microVM</td>
+<td>The TypeScript package <code>@codesandbox/sdk</code> is deprecated. Use <code>together-sandbox</code> for new projects <a href="https://github.com/togethercomputer/together-sandbox/blob/main/docs/migrating-from-codesandbox.md">[S68]</a></td>
+<td>VM size and runtime determine credit usage. Runtime rounds up to whole minutes. Overages cost extra <a href="https://docs.together.ai/docs/together-code-sandbox-legacy">[S67]</a></td>
+</tr>
+<tr class="odd">
 <td><a href="https://depot.dev/docs/sandboxes/overview"><strong>Depot Sandboxes</strong></a></td>
 <td>Linux microVM, x86-64 or ARM64 [S46]</td>
 <td>TypeScript SDK (beta)</td>

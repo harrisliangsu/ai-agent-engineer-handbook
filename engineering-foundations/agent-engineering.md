@@ -1775,15 +1775,16 @@ docker run \
 
 #### 10.4.6 主流商用 / 开源选择
 
-| 服务 | 底层 | 接入方式 | 价格 |
+| 服务 | 隔离方式 | 接入方式 | 计费方式 |
 |---|---|---|---|
-| **E2B** | Firecracker | Python/TS SDK，最易接入 | 免费 + 按 vCPU·分钟 |
-| **Modal** | [gVisor 或 microVM](https://modal.com/docs/guide/sandbox-security-and-isolation) [S49] | Python decorator | 按 GPU 秒计费 |
-| **Daytona** | v0 按类型使用容器或虚拟机，v2 统一使用硬件隔离的虚拟机 | dev container 模式 | 开源 + 云 |
-| **Vercel Sandbox** | Firecracker | Next.js 生态原生 | 包月 |
-| **AWS Fargate / Lambda** | Firecracker | AWS-native | 按用量 |
-| **Together Code Sandbox** | gVisor | API | 按调用 |
-| **CodeSandbox** | Firecracker | dev IDE | 免费 + 订阅 |
+| **E2B** | Firecracker microVM [[S51]](https://e2b.dev/enterprise) | Python、JS/TS SDK [[S52]](https://docs.e2b.dev/) | Hobby 含一次性额度。运行时按 vCPU 和内存逐秒计费 [[S53]](https://e2b.dev/pricing) |
+| **Modal** | [gVisor 或 microVM](https://modal.com/docs/guide/sandbox-security-and-isolation) [S49] | Python、JS、Go SDK。Python 调用 `Sandbox.create` [[S54]](https://modal.com/docs/guide/sandboxes) | CPU 和内存分别取申请量与实际用量中的较大值，按秒计费。GPU 另计 [[S55]](https://modal.com/docs/guide/sandbox-resources) |
+| **Daytona** | v0 按类型使用容器或虚拟机，v2 统一使用硬件隔离的虚拟机 | v2 支持 Python、TS、Go SDK、API 和 CLI [[S56]](https://www.daytona.com/docs) | v2 云端 CPU 和内存按秒计费。持久磁盘另计，暂停后仍收费 [[S57]](https://www.daytona.com/pricing) |
+| **Vercel Sandbox** | Firecracker microVM | JS/TS、Python SDK 或 CLI [[S58]](https://vercel.com/docs/sandbox) | Hobby 含免费额度。付费计划按活跃 CPU 时间、预配内存、创建次数和存储等计费 [[S59]](https://vercel.com/docs/sandbox/pricing) |
+| **AWS Fargate** | 每个任务或 Pod 独享一个虚拟化实例 [[S60]](https://aws.amazon.com/fargate/faqs/) | ECS 任务或 EKS Pod | 按申请的 vCPU、内存和额外临时存储逐秒计费。Linux 至少收 1 分钟，Windows 至少收 5 分钟 [[S61]](https://aws.amazon.com/fargate/pricing/) |
+| **AWS Lambda MicroVMs** | Firecracker microVM [[S62]](https://aws.amazon.com/lambda/lambda-microvms/) | AWS SDK 或 CLI（`run-microvm`） [[S63]](https://docs.aws.amazon.com/lambda/latest/dg/microvms-getting-started.html) | 运行时按秒收取基线资源费，超出部分按实际用量计费。快照和数据传输另计 [[S64]](https://aws.amazon.com/lambda/pricing/) |
+| **Together Code Sandbox** | 隔离虚拟机 | 组织开通后，使用 `together-sandbox` 的 Python、TS SDK 或 CLI [[S65]](https://docs.together.ai/docs/together-code-sandbox) | 官网按 vCPU·小时和内存 GiB·小时标价 [[S66]](https://www.together.ai/pricing) |
+| **CodeSandbox SDK**（Together 旧版） | Firecracker microVM | TypeScript 包 `@codesandbox/sdk` 已弃用。新项目用 `together-sandbox` [[S68]](https://github.com/togethercomputer/together-sandbox/blob/main/docs/migrating-from-codesandbox.md) | 按虚拟机规格和运行时长消耗套餐积分，时长向上取整到分钟，超额另计 [[S67]](https://docs.together.ai/docs/together-code-sandbox-legacy) |
 | [**Depot Sandboxes**](https://depot.dev/docs/sandboxes/overview) | Linux microVM，x86-64 或 ARM64 [S46] | TypeScript SDK（beta） | [月费套餐](https://depot.dev/pricing)含共享时长，超额按 vCPU·秒计费 [S50] |
 
 实战经验：**新项目直接用 E2B 或 Modal**，省下 4-6 周自己运维 Firecracker 集群的时间。规模上去后再考虑自托管。
