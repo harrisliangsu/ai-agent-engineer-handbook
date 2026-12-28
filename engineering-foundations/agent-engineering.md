@@ -1638,7 +1638,7 @@ curl -X PUT --unix-socket /tmp/firecracker.sock http://localhost/actions \
 - snapshot / restore：起 1 个 base VM 跑系统初始化 → snapshot → 之后每个 sandbox 从 snapshot 启动（**冷启降到 ~125 ms，再热启 < 50 ms**）
 - KVM 必须打开（裸金属 / 嵌套虚拟化云主机）
 
-**E2B、Daytona、Modal 内部都是 Firecracker 包装版**，省去自己运维的麻烦：
+**E2B、Daytona、Modal 都替你运维隔离层**（E2B 用 Firecracker，[Modal](https://modal.com/docs/guide/security) 用 gVisor 或 microVM [S45]，[Daytona](https://www.daytona.io/docs/en/isolation) 按 sandbox class 用容器或完整虚拟机 [S44]），省去自己运维的麻烦：
 
 ```python
 # E2B（最常用 LLM agent sandbox）
@@ -1779,11 +1779,12 @@ docker run \
 |---|---|---|---|
 | **E2B** | Firecracker | Python/TS SDK，最易接入 | 免费 + 按 vCPU·分钟 |
 | **Modal** | gVisor + Firecracker | Python decorator | 按 GPU 秒计费 |
-| **Daytona** | Firecracker | dev container 模式 | 开源 + 云 |
+| **Daytona** | 容器或完整虚拟机（按 sandbox class） | dev container 模式 | 开源 + 云 |
 | **Vercel Sandbox** | Firecracker | Next.js 生态原生 | 包月 |
 | **AWS Fargate / Lambda** | Firecracker | AWS-native | 按用量 |
 | **Together Code Sandbox** | gVisor | API | 按调用 |
 | **CodeSandbox** | Firecracker | dev IDE | 免费 + 订阅 |
+| [**Depot Sandboxes**](https://depot.dev/docs/sandboxes/overview) | Linux microVM，x86-64 或 ARM64 [S46] | TypeScript SDK（beta） | 按用量 |
 
 实战经验：**新项目直接用 E2B 或 Modal**，省下 4-6 周自己运维 Firecracker 集群的时间。规模上去后再考虑自托管。
 

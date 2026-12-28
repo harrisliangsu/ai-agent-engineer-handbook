@@ -37,3 +37,6 @@
 {"id": "S41", "type": "blog", "name": "Long-Context Models vs RAG: When the 1M-Token Window Is the Wrong Tool", "author": "TianPan", "year": 2026}
 {"id": "S42", "type": "model-card", "name": "BGE-M3", "org": "BAAI", "url": "https://huggingface.co/BAAI/bge-m3"}
 {"id": "S43", "type": "blog", "name": "RAG in 2026: Bridging Knowledge and Generative AI", "org": "Squirro"}
+{"id": "S44", "type": "official-docs", "name": "Isolation", "org": "Daytona", "url": "https://www.daytona.io/docs/en/isolation"}
+{"id": "S45", "type": "official-docs", "name": "Security and privacy at Modal", "org": "Modal", "url": "https://modal.com/docs/guide/security"}
+{"id": "S46", "type": "official-docs", "name": "Depot Sandboxes", "org": "Depot", "url": "https://depot.dev/docs/sandboxes/overview"}
