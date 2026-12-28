@@ -1814,7 +1814,7 @@ curl -X PUT --unix-socket /tmp/firecracker.sock http://localhost/actions \
 - Snapshot / restore: boot one base VM through system init, snapshot it, and start every later sandbox from that snapshot (**cold start down to ~125 ms, and a warm start under 50 ms**)
 - KVM has to be on (bare metal, or a cloud host with nested virtualization)
 
-**E2B, Daytona, and Modal are all Firecracker wrappers inside**, which saves you from operating the cluster yourself:
+**E2B, Daytona, and Modal all run the isolation layer for you** (E2B on Firecracker, [Modal](https://modal.com/docs/guide/security) on gVisor or microVMs [S45], [Daytona](https://www.daytona.io/docs/en/isolation) on containers or full VMs depending on the sandbox class [S44]), which saves you from operating the cluster yourself:
 
 ```python
 # E2B（最常用 LLM agent sandbox）
@@ -1963,11 +1963,12 @@ docker run \
 |---|---|---|---|
 | **E2B** | Firecracker | Python/TS SDK, the easiest to attach | Free, plus per vCPU-minute |
 | **Modal** | gVisor + Firecracker | A Python decorator | Billed per GPU-second |
-| **Daytona** | Firecracker | Dev-container style | Open source + cloud |
+| **Daytona** | Container or full VM, by sandbox class | Dev-container style | Open source + cloud |
 | **Vercel Sandbox** | Firecracker | Native to the Next.js ecosystem | Monthly |
 | **AWS Fargate / Lambda** | Firecracker | AWS-native | Usage-based |
 | **Together Code Sandbox** | gVisor | API | Per call |
 | **CodeSandbox** | Firecracker | A dev IDE | Free + a subscription |
+| [**Depot Sandboxes**](https://depot.dev/docs/sandboxes/overview) | Linux microVM, x86-64 or ARM64 [S46] | TypeScript SDK (beta) | Usage-based |
 
 Practical experience: **start a new project on E2B or Modal**, and skip the 4–6 weeks of operating your own Firecracker cluster. Revisit self-hosting once you are at scale.
 

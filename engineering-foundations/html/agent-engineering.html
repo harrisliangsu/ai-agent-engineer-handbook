@@ -2504,8 +2504,7 @@ href="https://github.com/firecracker-microvm/firecracker-containerd"><code>firec
 50 ms</strong>）</li>
 <li>KVM 必须打开（裸金属 / 嵌套虚拟化云主机）</li>
 </ul>
-<p><strong>E2B、Daytona、Modal 内部都是 Firecracker
-包装版</strong>，省去自己运维的麻烦：</p>
+<p><strong>E2B、Daytona、Modal 都替你运维隔离层</strong>（E2B 用 Firecracker，<a href="https://modal.com/docs/guide/security">Modal</a> 用 gVisor 或 microVM [S45]，<a href="https://www.daytona.io/docs/en/isolation">Daytona</a> 按 sandbox class 用容器或完整虚拟机 [S44]），省去自己运维的麻烦：</p>
 <div class="sourceCode" id="cb44"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># E2B（最常用 LLM agent sandbox）</span></span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> e2b_code_interpreter <span class="im">import</span> Sandbox</span>
@@ -2650,7 +2649,7 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb48-1"><a href=
 </tr>
 <tr class="odd">
 <td><strong>Daytona</strong></td>
-<td>Firecracker</td>
+<td>容器或完整虚拟机（按 sandbox class）</td>
 <td>dev container 模式</td>
 <td>开源 + 云</td>
 </tr>
@@ -2677,6 +2676,12 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb48-1"><a href=
 <td>Firecracker</td>
 <td>dev IDE</td>
 <td>免费 + 订阅</td>
+</tr>
+<tr class="even">
+<td><a href="https://depot.dev/docs/sandboxes/overview"><strong>Depot Sandboxes</strong></a></td>
+<td>Linux microVM，x86-64 或 ARM64 [S46]</td>
+<td>TypeScript SDK（beta）</td>
+<td>按用量</td>
 </tr>
 </tbody>
 </table>
