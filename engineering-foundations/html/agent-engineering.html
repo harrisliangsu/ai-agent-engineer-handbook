@@ -2504,7 +2504,7 @@ href="https://github.com/firecracker-microvm/firecracker-containerd"><code>firec
 50 ms</strong>）</li>
 <li>KVM 必须打开（裸金属 / 嵌套虚拟化云主机）</li>
 </ul>
-<p><strong>E2B、Daytona、Modal 都替你运维隔离层</strong>（E2B 用 Firecracker，<a href="https://modal.com/docs/guide/security">Modal</a> 用 gVisor 或 microVM [S45]，<a href="https://www.daytona.io/docs/en/isolation">Daytona</a> 按 sandbox class 用容器或完整虚拟机 [S44]），省去自己运维的麻烦：</p>
+<p><strong>使用 E2B、Daytona 或 Modal 的托管服务时，平台负责沙箱隔离。</strong> E2B 使用 Firecracker，<a href="https://modal.com/docs/guide/security">Modal</a> 使用 gVisor 或 microVM [S45]。<a href="https://www.daytona.io/docs/en/isolation">Daytona v0</a> 按沙箱类型使用容器或完整虚拟机 [S44]。<a href="https://www.daytona.com/docs/isolation">Daytona v2</a> 的每个沙箱都运行在硬件隔离的虚拟机中，拥有独立内核 [S47] [S48]。</p>
 <div class="sourceCode" id="cb44"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># E2B（最常用 LLM agent sandbox）</span></span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> e2b_code_interpreter <span class="im">import</span> Sandbox</span>
@@ -2643,13 +2643,13 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb48-1"><a href=
 </tr>
 <tr class="even">
 <td><strong>Modal</strong></td>
-<td>gVisor + Firecracker</td>
+<td><a href="https://modal.com/docs/guide/sandbox-security-and-isolation">gVisor 或 microVM</a> [S49]</td>
 <td>Python decorator</td>
 <td>按 GPU 秒计费</td>
 </tr>
 <tr class="odd">
 <td><strong>Daytona</strong></td>
-<td>容器或完整虚拟机（按 sandbox class）</td>
+<td>v0 按类型使用容器或虚拟机，v2 统一使用硬件隔离的虚拟机</td>
 <td>dev container 模式</td>
 <td>开源 + 云</td>
 </tr>
@@ -2681,7 +2681,7 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb48-1"><a href=
 <td><a href="https://depot.dev/docs/sandboxes/overview"><strong>Depot Sandboxes</strong></a></td>
 <td>Linux microVM，x86-64 或 ARM64 [S46]</td>
 <td>TypeScript SDK（beta）</td>
-<td>按用量</td>
+<td><a href="https://depot.dev/pricing">月费套餐</a>含共享时长，超额按 vCPU·秒计费 [S50]</td>
 </tr>
 </tbody>
 </table>

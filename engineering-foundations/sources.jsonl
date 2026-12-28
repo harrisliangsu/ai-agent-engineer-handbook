@@ -40,3 +40,7 @@
 {"id": "S44", "type": "official-docs", "name": "Isolation", "org": "Daytona", "url": "https://www.daytona.io/docs/en/isolation"}
 {"id": "S45", "type": "official-docs", "name": "Security and privacy at Modal", "org": "Modal", "url": "https://modal.com/docs/guide/security"}
 {"id": "S46", "type": "official-docs", "name": "Depot Sandboxes", "org": "Depot", "url": "https://depot.dev/docs/sandboxes/overview"}
+{"id": "S47", "type": "official-docs", "name": "Isolation", "org": "Daytona", "url": "https://www.daytona.com/docs/isolation"}
+{"id": "S48", "type": "official-docs", "name": "Introducing Daytona v2", "org": "Daytona", "url": "https://www.daytona.com/changelog/daytona-2-0"}
+{"id": "S49", "type": "official-docs", "name": "Sandbox security and isolation", "org": "Modal", "url": "https://modal.com/docs/guide/sandbox-security-and-isolation"}
+{"id": "S50", "type": "official-docs", "name": "Pricing", "org": "Depot", "url": "https://depot.dev/pricing"}

@@ -2205,7 +2205,7 @@ curl -X PUT --unix-socket /tmp/firecracker.sock http://localhost/actions \
 <li>Snapshot / restore: boot one base VM through system init, snapshot it, and start every later sandbox from that snapshot (<strong>cold start down to ~125 ms, and a warm start under 50 ms</strong>)</li>
 <li>KVM has to be on (bare metal, or a cloud host with nested virtualization)</li>
 </ul>
-<p><strong>E2B, Daytona, and Modal all run the isolation layer for you</strong> (E2B on Firecracker, <a href="https://modal.com/docs/guide/security">Modal</a> on gVisor or microVMs [S45], <a href="https://www.daytona.io/docs/en/isolation">Daytona</a> on containers or full VMs depending on the sandbox class [S44]), which saves you from operating the cluster yourself:</p>
+<p><strong>The hosted versions of E2B, Daytona, and Modal manage isolation for you.</strong> E2B uses Firecracker. <a href="https://modal.com/docs/guide/security">Modal</a> uses gVisor or a microVM [S45]. <a href="https://www.daytona.io/docs/en/isolation">Daytona v0</a> uses a container or a full VM depending on the sandbox class [S44]. In <a href="https://www.daytona.com/docs/isolation">Daytona v2</a>, each sandbox runs in a hardware-isolated VM with its own kernel [S47] [S48].</p>
 <pre class="python"><code># E2B（最常用 LLM agent sandbox）
 from e2b_code_interpreter import Sandbox
 with Sandbox.create(timeout=30) as sbx:        # ★ 必须设 timeout
@@ -2336,13 +2336,13 @@ spec:
 </tr>
 <tr class="even">
 <td><strong>Modal</strong></td>
-<td>gVisor + Firecracker</td>
+<td><a href="https://modal.com/docs/guide/sandbox-security-and-isolation">gVisor or microVM</a> [S49]</td>
 <td>A Python decorator</td>
 <td>Billed per GPU-second</td>
 </tr>
 <tr class="odd">
 <td><strong>Daytona</strong></td>
-<td>Container or full VM, by sandbox class</td>
+<td>Containers or VMs by class in v0, hardware-isolated VMs in v2</td>
 <td>Dev-container style</td>
 <td>Open source + cloud</td>
 </tr>
@@ -2374,7 +2374,7 @@ spec:
 <td><a href="https://depot.dev/docs/sandboxes/overview"><strong>Depot Sandboxes</strong></a></td>
 <td>Linux microVM, x86-64 or ARM64 [S46]</td>
 <td>TypeScript SDK (beta)</td>
-<td>Usage-based</td>
+<td><a href="https://depot.dev/pricing">Monthly plan</a> with shared minutes, overages billed per vCPU-second [S50]</td>
 </tr>
 </tbody>
 </table>
